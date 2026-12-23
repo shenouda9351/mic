@@ -181,6 +181,12 @@ async function refreshDevices() {
     el('outSel').disabled = false;
     fillSelect(el('outSel'), outs, A.outDevice, 'مخرج الموبايل الافتراضي');
     if (hint) hint.textContent = 'لو الصوت مش طالع من السماعة الكبيرة، اختارها هنا.';
+    const bt = outs.find(d => /bluetooth|headset|buds|airpods|jbl|anker|soundcore|سماعة|هيدفون/i.test(d.label || ''));
+    const btn = el('btBtn');
+    if (btn) {
+      if (bt) { btn.classList.remove('hide'); btn.dataset.id = bt.deviceId; btn.textContent = '🎧 ' + bt.label; }
+      else btn.classList.add('hide');
+    }
   }
 }
 
@@ -703,6 +709,17 @@ function init() {
     e.target.value = e.target.value.replace(/\D/g, '').slice(0, 6);
   });
 
+  const btBtn = el('btBtn');
+  if (btBtn) {
+    btBtn.onclick = () => {
+      const id = btBtn.dataset.id;
+      if (!id) return;
+      A.outDevice = id;
+      el('outSel').value = id;
+      if (A.running && A.localMode) routeOut();
+      else say('localStatus', 'هيتطبّق لما تشغّل المايك.', 'ok');
+    };
+  }
   const fb = el('recvFallback');
   if (fb) {
     fb.onclick = () => {

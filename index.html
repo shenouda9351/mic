@@ -46,7 +46,7 @@
   .stat{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);
     padding:6px 0;border-bottom:1px dashed #1e2740}
   .stat:last-child{border-bottom:0}
-  .stat b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+  .stat b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:isolate}
   .code{font-size:40px;letter-spacing:10px;text-align:center;font-weight:800;
     font-variant-numeric:tabular-nums;margin:8px 0 4px;color:var(--acc)}
   .tip{font-size:12px;color:var(--dim);line-height:1.75;margin:10px 0 0}
@@ -57,7 +57,12 @@
   .pill.on{background:rgba(61,220,151,.15);color:var(--acc)}
   .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;
     padding:12px 0;font-size:14px}
-  .switch input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+  .switch input{appearance:none;-webkit-appearance:none;width:52px;height:30px;border-radius:99px;
+    background:#2a3450;position:relative;flex:none;transition:background .18s;margin:0}
+  .switch input::after{content:"";position:absolute;top:3px;left:3px;width:24px;height:24px;border-radius:50%;
+    background:#fff;transition:left .18s}
+  .switch input:checked{background:var(--acc)}
+  .switch input:checked::after{left:25px}
   .switch span{color:var(--tx)}
   .switch small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
 </style>
@@ -104,6 +109,7 @@
     <label class="f">مخرج الصوت</label>
     <select id="outSel"><option value="">مخرج الموبايل الافتراضي</option></select>
     <div class="status" id="outHint"></div>
+    <button class="ghost hide" id="btBtn" style="margin-top:8px">🎧 اختار سماعة البلوتوث</button>
 
     <label class="f">شدة الصوت: <span id="volLbl">100%</span></label>
     <input type="range" id="vol" min="0" max="200" value="100">
@@ -150,7 +156,6 @@
   <div class="card">
     <div class="stat"><span>الاتصال</span><b id="sConn">—</b></div>
     <div class="stat"><span>تأخير الشبكة</span><b id="sRtt">—</b></div>
-    <div class="stat"><span>الجهاز المستقبِل</span><b id="sPeer">—</b></div>
   </div>
 
   <div class="card">
