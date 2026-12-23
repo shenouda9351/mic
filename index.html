@@ -37,7 +37,8 @@
   input[type=text]{width:100%;font-family:inherit;font-size:26px;letter-spacing:8px;text-align:center;
     padding:14px;border-radius:14px;background:var(--card2);color:var(--tx);border:1px solid var(--line)}
   input[type=range]{width:100%;accent-color:var(--acc)}
-  .meter{height:14px;border-radius:8px;background:#0a1122;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+  .meter{position:relative;height:14px;border-radius:8px;background:#0a1122;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+  .meter::after{content:"";position:absolute;top:0;bottom:0;left:15%;width:2px;background:rgba(255,255,255,.35)}
   .meter > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),#7ef0c0);transition:width .06s linear}
   .meter.hot > i{background:linear-gradient(90deg,var(--warn),var(--bad))}
   .status{font-size:13px;color:var(--dim);margin-top:10px;min-height:20px;line-height:1.5}
@@ -72,7 +73,7 @@
 <!-- ================= HOME ================= -->
 <section id="home">
   <h1>مايك الموبايل</h1>
-  <p class="sub">خلّي الموبايل مايك: صوتك يطلع من سماعة الموبايل أو من سماعة البلوتوث، من غير تأخير محسوس.</p>
+  <p class="sub">خلّي الموبايل مايك: صوتك يطلع عالي من سماعة الموبايل أو من سماعة البلوتوث، من غير تأخير محسوس.</p>
 
   <div class="card">
     <button class="primary big" id="goLocal">🎙️ شغّل المايك على الموبايل</button>
@@ -111,18 +112,23 @@
     <div class="status" id="outHint"></div>
     <button class="ghost hide" id="btBtn" style="margin-top:8px">🎧 اختار سماعة البلوتوث</button>
 
-    <label class="f">شدة الصوت: <span id="volLbl">100%</span></label>
-    <input type="range" id="vol" min="0" max="200" value="100">
+    <label class="f">شدة الصوت: <span id="volLbl">160%</span></label>
+    <input type="range" id="vol" min="0" max="400" value="160">
 
+    <div class="switch">
+      <span>رفع الصوت تلقائي<small>بيقيس مستوى صوتك ويظبط المكسب لوحده عشان يطلع عالي من غير ما تعلي صوتك.</small></span>
+      <input type="checkbox" id="agc" checked>
+    </div>
     <div class="switch">
       <span>كتم<small>يقطع الصوت الخارج فوراً</small></span>
       <input type="checkbox" id="mute">
     </div>
     <div class="switch">
       <span>منع الصفير<small>لو حصل رجوع (صفير)، شغّل ده: بيقلل الرجوع من السماعة للمايك.</small></span>
-      <input type="checkbox" id="agc">
+      <input type="checkbox" id="guard">
     </div>
 
+    <div class="stat"><span>الرفع التلقائي دلوقتي</span><b id="sBoost">—</b></div>
     <div class="stat"><span>تأخير مخرج الصوت</span><b id="sOut">—</b></div>
     <div class="stat"><span>حالة الصوت</span><b id="sState">—</b></div>
     <div class="stat"><span>الشاشة</span><b id="sWake">—</b></div>
@@ -175,8 +181,8 @@
     <button class="primary big" id="recvToggle" style="margin-top:12px">اتصل</button>
     <div class="status" id="recvStatus">مستني الكود.</div>
     <div class="meter" id="recvMeter"><i></i></div>
-    <label class="f">شدة الصوت: <span id="rvolLbl">100%</span></label>
-    <input type="range" id="rvol" min="0" max="200" value="100">
+    <label class="f">شدة الصوت: <span id="rvolLbl">160%</span></label>
+    <input type="range" id="rvol" min="0" max="400" value="160">
     <button class="ghost" id="recvFallback" style="margin-top:10px">مش سامع حاجة؟ دوس هنا</button>
   </div>
 
