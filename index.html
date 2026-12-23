@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<title>مايك الموبايل</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Ctext y='52' font-size='52'%3E%F0%9F%8E%99%3C/text%3E%3C/svg%3E">
+<style>
+  :root{
+    --bg:#0b1020; --card:#141b31; --card2:#1b2440; --line:#26304d;
+    --tx:#eef2ff; --dim:#93a0c4; --acc:#3ddc97; --acc2:#2fb87e; --warn:#ffb347; --bad:#ff5d5d;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;padding:0;background:var(--bg);color:var(--tx);
+    font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif}
+  body{padding:18px 16px calc(28px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto}
+  h1{font-size:22px;margin:0 0 4px;font-weight:700}
+  .sub{color:var(--dim);font-size:13px;margin:0 0 18px;line-height:1.6}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin:0 0 14px}
+  button{font-family:inherit;font-size:16px;border:0;border-radius:14px;padding:15px 16px;
+    background:var(--card2);color:var(--tx);width:100%;cursor:pointer;transition:.15s;
+    border:1px solid var(--line)}
+  button:active{transform:scale(.985)}
+  button.primary{background:var(--acc);color:#05261a;font-weight:700;border-color:transparent}
+  button.primary.off{background:var(--bad);color:#2b0505}
+  button.ghost{background:transparent}
+  button:disabled{opacity:.45}
+  .big{font-size:18px;padding:18px}
+  .row{display:flex;gap:10px}
+  .row > *{flex:1}
+  label.f{display:block;font-size:12px;color:var(--dim);margin:12px 0 6px}
+  select{width:100%;font-family:inherit;font-size:15px;padding:12px;border-radius:12px;
+    background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+  input[type=text]{width:100%;font-family:inherit;font-size:26px;letter-spacing:8px;text-align:center;
+    padding:14px;border-radius:14px;background:var(--card2);color:var(--tx);border:1px solid var(--line)}
+  input[type=range]{width:100%;accent-color:var(--acc)}
+  .meter{height:14px;border-radius:8px;background:#0a1122;overflow:hidden;border:1px solid var(--line);margin-top:6px}
+  .meter > i{display:block;height:100%;width:0%;background:linear-gradient(90deg,var(--acc),#7ef0c0);transition:width .06s linear}
+  .meter.hot > i{background:linear-gradient(90deg,var(--warn),var(--bad))}
+  .status{font-size:13px;color:var(--dim);margin-top:10px;min-height:20px;line-height:1.5}
+  .status.ok{color:var(--acc)}
+  .status.err{color:var(--bad)}
+  .stat{display:flex;justify-content:space-between;font-size:12px;color:var(--dim);
+    padding:6px 0;border-bottom:1px dashed #1e2740}
+  .stat:last-child{border-bottom:0}
+  .stat b{color:var(--tx);font-weight:600;font-variant-numeric:tabular-nums}
+  .code{font-size:40px;letter-spacing:10px;text-align:center;font-weight:800;
+    font-variant-numeric:tabular-nums;margin:8px 0 4px;color:var(--acc)}
+  .tip{font-size:12px;color:var(--dim);line-height:1.75;margin:10px 0 0}
+  .tip b{color:var(--tx)}
+  .hide{display:none !important}
+  .back{background:transparent;border:0;color:var(--dim);width:auto;padding:6px 0;font-size:14px;margin-bottom:6px}
+  .pill{display:inline-block;font-size:11px;padding:3px 9px;border-radius:99px;background:#1d2745;color:var(--dim)}
+  .pill.on{background:rgba(61,220,151,.15);color:var(--acc)}
+  .switch{display:flex;align-items:center;justify-content:space-between;gap:12px;
+    padding:12px 0;font-size:14px}
+  .switch input{width:22px;height:22px;accent-color:var(--acc);flex:none}
+  .switch span{color:var(--tx)}
+  .switch small{display:block;color:var(--dim);font-size:11.5px;margin-top:3px;line-height:1.5}
+</style>
+</head>
+<body>
+
+<!-- ================= HOME ================= -->
+<section id="home">
+  <h1>مايك الموبايل</h1>
+  <p class="sub">خلّي الموبايل مايك: صوتك يطلع من سماعة الموبايل أو من سماعة البلوتوث، من غير تأخير محسوس.</p>
+
+  <div class="card">
+    <button class="primary big" id="goLocal">🎙️ شغّل المايك على الموبايل</button>
+    <p class="tip">الأسرع والأقل تأخيراً: الصوت يخرج من نفس الموبايل (أو من سماعة البلوتوث الموصولة).</p>
+  </div>
+
+  <div class="card">
+    <button class="big" id="goSend">📡 ابعت الصوت لجهاز تاني</button>
+    <p class="tip">لو الموبايل مش قادر يطلّع الصوت من السماعة الكبيرة، ابعت الصوت بالواي فاي لجهاز تاني على نفس الشبكة.</p>
+  </div>
+
+  <div class="card">
+    <button class="ghost" id="goRecv">أنا الجهاز التاني — عندي كود</button>
+  </div>
+</section>
+
+<!-- ================= LOCAL ================= -->
+<section id="local" class="hide">
+  <button class="back" data-home>‹ رجوع</button>
+  <h1>المايك على الموبايل</h1>
+  <p class="sub">اضغط «شغّل» واتكلم. الصوت بيخرج من مخرج الصوت الحالي للموبايل.</p>
+
+  <div class="card">
+    <button class="primary big" id="localToggle">شغّل المايك</button>
+    <div class="status" id="localStatus">جاهز.</div>
+
+    <label class="f">مستوى الصوت الداخل</label>
+    <div class="meter" id="inMeter"><i></i></div>
+  </div>
+
+  <div class="card">
+    <label class="f">مايك الإدخال</label>
+    <select id="inSel"><option value="">تلقائي — مايك الموبايل</option></select>
+    <label class="f">مخرج الصوت</label>
+    <select id="outSel"><option value="">مخرج الموبايل الافتراضي</option></select>
+    <div class="status" id="outHint"></div>
+
+    <label class="f">شدة الصوت: <span id="volLbl">100%</span></label>
+    <input type="range" id="vol" min="0" max="200" value="100">
+
+    <div class="switch">
+      <span>كتم<small>يقطع الصوت الخارج فوراً</small></span>
+      <input type="checkbox" id="mute">
+    </div>
+    <div class="switch">
+      <span>منع الصفير<small>لو حصل رجوع (صفير)، شغّل ده: بيقلل الرجوع من السماعة للمايك.</small></span>
+      <input type="checkbox" id="agc">
+    </div>
+
+    <div class="stat"><span>تأخير مخرج الصوت</span><b id="sOut">—</b></div>
+    <div class="stat"><span>حالة الصوت</span><b id="sState">—</b></div>
+    <div class="stat"><span>الشاشة</span><b id="sWake">—</b></div>
+  </div>
+
+  <div class="card">
+    <p class="tip">
+      <b>نصايح سريعة</b><br>
+      • لو الصوت طالع من سماعة الموبايل الصغيرة مش من البلوتوث: اختار السماعة من «مخرج الصوت» فوق، أو من زرار البلوتوث في الموبايل.<br>
+      • البلوتوث بيضيف تأخير من نفسه (حوالي ٠.٢ ثانية) — ده من السماعة مش من الموقع. السلك بيبقى أسرع.<br>
+      • لو حصل صفير: بعّد الموبايل عن السماعة، أو شغّل «منع الصفير»، أو قلّل شدة الصوت.<br>
+      • سيب الصفحة مفتوحة على الشاشة. لو الشاشة قفلت على الآيفون الصوت بيقف.
+    </p>
+  </div>
+</section>
+
+<!-- ================= SENDER ================= -->
+<section id="send" class="hide">
+  <button class="back" data-home>‹ رجوع</button>
+  <h1>ابعت الصوت لجهاز تاني</h1>
+  <p class="sub">افتح الموقع على الجهاز التاني، اختار «أنا الجهاز التاني»، واكتب الكود ده.</p>
+
+  <div class="card">
+    <div class="code" id="code">------</div>
+    <div style="text-align:center"><span class="pill" id="codePill">الكود</span></div>
+    <button class="primary big" id="sendToggle" style="margin-top:14px">شغّل المايك وابدأ البث</button>
+    <div class="status" id="sendStatus">جاهز.</div>
+    <div class="meter" id="sendMeter"><i></i></div>
+  </div>
+
+  <div class="card">
+    <div class="stat"><span>الاتصال</span><b id="sConn">—</b></div>
+    <div class="stat"><span>تأخير الشبكة</span><b id="sRtt">—</b></div>
+    <div class="stat"><span>الجهاز المستقبِل</span><b id="sPeer">—</b></div>
+  </div>
+
+  <div class="card">
+    <p class="tip">الجهازين لازم يكونوا على نفس الواي فاي. التأخير على نفس الشبكة عادة حوالي ٠.١ ثانية.</p>
+  </div>
+</section>
+
+<!-- ================= RECEIVER ================= -->
+<section id="recv" class="hide">
+  <button class="back" data-home>‹ رجوع</button>
+  <h1>أنا الجهاز التاني</h1>
+  <p class="sub">اكتب الكود اللي ظاهر على الموبايل.</p>
+
+  <div class="card">
+    <input type="text" id="codeIn" inputmode="numeric" autocomplete="off" placeholder="000000" maxlength="6">
+    <button class="primary big" id="recvToggle" style="margin-top:12px">اتصل</button>
+    <div class="status" id="recvStatus">مستني الكود.</div>
+    <div class="meter" id="recvMeter"><i></i></div>
+    <label class="f">شدة الصوت: <span id="rvolLbl">100%</span></label>
+    <input type="range" id="rvol" min="0" max="200" value="100">
+    <button class="ghost" id="recvFallback" style="margin-top:10px">مش سامع حاجة؟ دوس هنا</button>
+  </div>
+
+  <div class="card">
+    <div class="stat"><span>الاتصال</span><b id="rConn">—</b></div>
+    <div class="stat"><span>تأخير الشبكة</span><b id="rRtt">—</b></div>
+    <div class="stat"><span>بفر الصوت</span><b id="rJit">—</b></div>
+  </div>
+</section>
+
+<script src="mqtt.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
